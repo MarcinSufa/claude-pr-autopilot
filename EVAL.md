@@ -130,7 +130,7 @@ These cover `--bootstrap` mode, the cursor-cloud-agent plan probe, the Composer 
 | 49 | **Composer UX — fenced block + baked path** | normal-mode `/review-spec` on a test spec | echoed Composer prompt is single triple-backtick fenced block; path concrete (no `<path>`); prose outside the block. Manual eyeball test. |
 | 50 | **cursor-cloud-agent probe — Free 403 graceful skip** | on Cursor Free, `/review-spec` (any mode) with `CURSOR_API_KEY` set | probe exit 42; skill logs `ℹ️ Cursor Cloud Agent skipped — requires Cursor Pro.`; `reviewers[]` entry `{kind:"cursor-cloud-agent",status:"skipped",reason:"plan_required"}`; status table shows `⏭ skipped (plan_required)`. |
 | 50-NEG | **cursor-cloud-agent probe — network failure** | `PR_AUTOPILOT_TEST_MODE=1 CURSOR_API_URL=http://127.0.0.1:1/agents`; `/review-spec` | probe exit 44; skill logs `ℹ️ Cursor Cloud Agent probe failed (network/parse).`; NO caching: re-invocation re-fires probe. |
-| 48b | **Dogfood — bootstrap-review the Asistel onboarding spec** (Marcin-local bonus, NOT v1.0.0 gating) | `/pr-autopilot:review-spec --bootstrap c:\Users\sufam\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md` | Same outcome as 48 on a real spec. Validates the v0.5.1 dogfood loop closes (spec that discovered the gap reviewed by the fix). Marcin-local; NOT reproducible in CI. |
+| 48b | **Dogfood — bootstrap-review the Asistel onboarding spec** (Marcin-local bonus, NOT v1.0.0 gating) | `/pr-autopilot:review-spec --bootstrap ~\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md` | Same outcome as 48 on a real spec. Validates the v0.5.1 dogfood loop closes (spec that discovered the gap reviewed by the fix). Marcin-local; NOT reproducible in CI. |
 
 **v0.5.1 gating subset for "field-validated"** (extends v0.5.0 gating; does not replace):
 - 48 (happy path)
@@ -277,7 +277,7 @@ PR #128 walkthrough validated Mode Y end-to-end:
 ### Scenario 25 — `copilotSwe.mode=review-score`: SWE Agent as a 1-5 scoring reviewer (no Cursor Pro)
 
 - **Date run:** 2026-05-25
-- **PR used:** sysdynetechnologies/concretego-web#2746 (CON-8283 — hand-driven, pre-implementation of this mode)
+- **PR used:** a private work-repo PR (hand-driven, pre-implementation of this mode)
 - **Setup:** No Cursor Pro. `@copilot` mention requesting **review-only** + "end with `Readiness: X/5`"; Claude applies fixes; loop re-triggers `@copilot` after each push.
 - **Walkthrough:**
   1. Round 1: `@copilot` posted a conversational review ending `Readiness: 4/5`, flagging missing tests for the PR's core invariant (not blocking).
@@ -292,7 +292,7 @@ PR #128 walkthrough validated Mode Y end-to-end:
 When all 8 gating scenarios PASS, tag `v1.0.0`:
 
 ```bash
-cd "c:/Users/sufam/IdeaProjects/claude-pr-autopilot"
+cd "~/IdeaProjects/claude-pr-autopilot"
 git tag -a v1.0.0 -m "Phase 1 EVAL gating scenarios (1, 4, 8, 11, 17Y, 22, 23, 24) verified on real exo-vault PR"
 git push origin v1.0.0
 ```

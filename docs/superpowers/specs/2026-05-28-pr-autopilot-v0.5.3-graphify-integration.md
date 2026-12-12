@@ -2,7 +2,7 @@
 
 **Data:** 2026-05-29 (iter3 — scope-reduced revision after iter1 + iter2)
 **Branch:** `feat/v0.5.3-graphify-integration`
-**Worktree:** `c:\Users\sufam\IdeaProjects\claude-pr-autopilot-graphify` (off `origin/main@a93a69f`)
+**Worktree:** `~\IdeaProjects\claude-pr-autopilot-graphify` (off `origin/main@a93a69f`)
 **Spec autor:** claude_code (Opus 4.7 1M)
 **Iteracja:** v3.1 — **scope reduced + 4 P0 fixups** from iter3 review (§5.2 B placement, §4 scenario count, §0.6a→§0.6a rename, §6.2 dangling ref); see §A audit log for full iter2→iter3→iter3.1 disposition
 **Prior art:** ExoVault memories `a9df909c`, `fb285a18`, `ca13f9dd`

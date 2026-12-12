@@ -12,7 +12,7 @@
 
 **Data:** 2026-05-28
 **Branch:** `feat/cso-final-pass`
-**Worktree:** `c:\Users\sufam\IdeaProjects\claude-pr-autopilot-cso` (off `origin/main@f4bafa6`, post v0.5.2)
+**Worktree:** `~\IdeaProjects\claude-pr-autopilot-cso` (off `origin/main@f4bafa6`, post v0.5.2)
 **Spec autor:** claude_code (Opus 4.7 1M)
 **Iteracja:** v1 (pre-review) — **superseded by ADR 0002 deferral**
 

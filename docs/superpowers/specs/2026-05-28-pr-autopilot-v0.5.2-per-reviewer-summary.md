@@ -2,7 +2,7 @@
 
 **Data:** 2026-05-28
 **Branch:** `feat/v0.5.2-per-reviewer-summary`
-**Worktree:** `c:\Users\sufam\IdeaProjects\claude-pr-autopilot\.claude\worktrees\feat-v0.5.2-per-reviewer-summary` (off `origin/main@3b12499`, post v0.5.1)
+**Worktree:** `~\IdeaProjects\claude-pr-autopilot\.claude\worktrees\feat-v0.5.2-per-reviewer-summary` (off `origin/main@3b12499`, post v0.5.1)
 **Spec autor:** claude_code (Opus 4.7 1M)
 **Iteracja:** v2.1 (post 2-subagent review iter1 — 3 P0 + 7 P1 + 3 P2 → addressed in v2; post Composer 2.5 review iter3 — 0 P0 + 4 P1 + 7 P2 → addressed in v2.1, see §A audit log)
 
@@ -341,7 +341,7 @@ Squash-merge would collapse to single commit; spec PR description documents the 
 
 ## 10. Następne kroki po merge
 
-1. **Resume Asistel onboarding** with `/pr-autopilot:review-spec --bootstrap "c:\Users\sufam\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md"`. With Marcin on Cursor Pro + Privacy Mode flipped, cursor-cloud-agent dispatches automatically — EVAL 48b live dogfood with 3-channel review.
+1. **Resume Asistel onboarding** with `/pr-autopilot:review-spec --bootstrap "~\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md"`. With Marcin on Cursor Pro + Privacy Mode flipped, cursor-cloud-agent dispatches automatically — EVAL 48b live dogfood with 3-channel review.
 2. **v0.5.3 candidates** (post-production-data only):
    - Cursor API tokens exposure if Cursor adds it → Tokens column revival
    - Gemini Free adapter if OSS demand emerges

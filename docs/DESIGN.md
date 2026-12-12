@@ -160,7 +160,7 @@ Total CI time: under 30s. Matches claude-watch-video's "start cheap, expand on s
 
 ### Spec location: this document migrates
 
-This spec lives at `c:\Users\sufam\IdeaProjects\agent test\exo-vault\docs\superpowers\specs\2026-05-23-grep-loop-skill-design.md` during the design phase. When the standalone repo is created, **the spec is copied to `claude-pr-autopilot/docs/DESIGN.md` as the single source of truth**. The ExoVault copy is reduced to a one-line stub:
+This spec lives at `~\IdeaProjects\agent test\exo-vault\docs\superpowers\specs\2026-05-23-grep-loop-skill-design.md` during the design phase. When the standalone repo is created, **the spec is copied to `claude-pr-autopilot/docs/DESIGN.md` as the single source of truth**. The ExoVault copy is reduced to a one-line stub:
 
 ```markdown
 # Migrated to standalone repo
@@ -182,7 +182,7 @@ The filename `2026-05-23-grep-loop-skill-design.md` is preserved despite the ren
 ## Goals
 
 - **Zero-touch fix loop (Phase 2)**: Claude creates PR → loop runs unattended → user notified when PR hits 5/5
-- **Portable across repos**: works in `exo-vault`, `concretego-web`, `sysdyne-ui`, `git-timesheet`, or any GitHub repo with `gh` CLI access
+- **Portable across repos**: works in `exo-vault`, `git-timesheet`, or any GitHub repo with `gh` CLI access
 - **Safe by default**: respects branch protection rules, refuses to push on red CI, caps at 5 fix iterations and 10 poll ticks, runs full pre-commit suite before every push
 - **Independent review**: enabled reviewers (Cursor by default; optionally Copilot / Codex / Claude-self) review; Claude fixes — no self-grading on the primary loop (claudeSelf is final-pass only by design)
 - **Token-budget friendly**: runs on existing subscriptions, no per-token API spend
@@ -214,7 +214,7 @@ Composer's gate rationale (adopted): **the Stop hook is the highest-risk integra
 | User (Phase 1) or Stop hook (Phase 2) | Invoke `/loop /pr-autopilot:step <PR#>` after `/ship` | User's Claude Code window |
 | `/loop` (existing Claude Code skill, **dynamic mode**) | Run `/pr-autopilot:step <PR#>`; when inner calls `ScheduleWakeup`, fire again at the scheduled time; when inner omits the call, exit | Claude Code harness |
 | `/pr-autopilot:step <PR#>` (NEW skill) | One iteration: fetch review → triage via shared pattern → fix/push-back → commit → push → either call `ScheduleWakeup(90s, …)` to continue or omit to STOP | User's Claude Code window |
-| **Shared `review-triage` pattern** | Reviewer-agnostic fetch/classify/reply/suppress/escalate. **Wraps `c:/Users/sufam/.claude/skills/gstack/review/greptile-triage.md`**; `/pr-autopilot:step` invokes it with multi-login dispatch (one or more reviewer logins from per-iter reviewers) + per-reviewer score parser. | Subroutine of `/pr-autopilot:step` |
+| **Shared `review-triage` pattern** | Reviewer-agnostic fetch/classify/reply/suppress/escalate. **Wraps `~/.claude/skills/gstack/review/greptile-triage.md`**; `/pr-autopilot:step` invokes it with multi-login dispatch (one or more reviewer logins from per-iter reviewers) + per-reviewer score parser. | Subroutine of `/pr-autopilot:step` |
 | State file at `~/.pr-autopilot/<owner>-<repo>-<pr>.json` | Persists fix-iteration count, poll-tick count, stall-tick count, last-handled-headOid, last-seen-review-id, history of pushback replies | Local FS |
 | **Reviewer adapters (v5)** | Pluggable backends each with the 5-op contract (`trigger`, `fetchOutcome`, `isSuccess`, `postPushback`, `description`). Dispatched per `config.reviewers` entry: `cursor` (GH App), `copilot` (GH App with @copilot trigger), `codex` (local CLI), `claudeSelf` (internal). See "Reviewer adapters" section. | Subroutines of `/pr-autopilot:step` |
 | Cursor GitHub App | Auto-review every push on enrolled repos; emit `Score: N/5` line per `reviewers/CURSOR-SETUP.md` instructions. Underlying model is Cursor config (Composer 2.5 / GPT-5.5 / Codex / Claude). | Cursor cloud infra |
@@ -344,12 +344,12 @@ Outcome → action mapping:
 
 ## State file format
 
-Path: `~/.pr-autopilot/<owner>-<repo>-<pr>.json` (e.g. `~/.pr-autopilot/sufam-exo-vault-123.json`)
+Path: `~/.pr-autopilot/<owner>-<repo>-<pr>.json` (e.g. `~/.pr-autopilot/owner-exo-vault-123.json`)
 
 ```json
 {
   "prNumber": 123,
-  "repo": "sufam/exo-vault",
+  "repo": "owner/exo-vault",
   "headRef": "feature/pr-autopilot",
   "fixIterations": 2,
   "pollTicksWithoutReview": 0,
@@ -649,7 +649,7 @@ CI **pending** is explicitly CONTINUE, not ABORT (Composer P1 #6).
 
 ## Reuse strategy: wrap, don't duplicate
 
-Composer's P2 #7 is stronger than they realized. `c:/Users/sufam/.claude/skills/gstack/review/greptile-triage.md` has:
+Composer's P2 #7 is stronger than they realized. `~/.claude/skills/gstack/review/greptile-triage.md` has:
 
 - **Parallel API fetch** (line-level + top-level comments) with graceful skip on auth/404
 - **Per-project suppressions** with structured history file (gstack stores at `~/.gstack/projects/<slug>/greptile-history.md`; our copy writes to `~/.pr-autopilot/history/<slug>.md` to keep the plugin self-contained — no hidden gstack dependency)
@@ -764,7 +764,7 @@ Per-repo overrides via `.pr-autopilot.json` in repo root: Phase 2, not v1.
 
 ## Safety alignment with project conventions
 
-Mapped to `c:\Users\sufam\.claude\CLAUDE.md` (global) and `c:\Users\sufam\IdeaProjects\agent test\exo-vault\CLAUDE.md` (project):
+Mapped to `~\.claude\CLAUDE.md` (global) and `~\IdeaProjects\agent test\exo-vault\CLAUDE.md` (project):
 
 | Rule | Enforcement |
 |---|---|
@@ -995,5 +995,5 @@ Composer's v6 review surfaced 8 internal-consistency blockers + 6 minor nits whe
 - Claude Code `/loop` dynamic mode + `ScheduleWakeup` tool: provide the iteration runtime
 - Claude Code `PushNotification` tool: terminal notification
 - Claude Code `/update-config` skill: wires the Phase 2 Stop hook
-- Project rules: `c:\Users\sufam\.claude\CLAUDE.md` (global) and `c:\Users\sufam\IdeaProjects\agent test\exo-vault\CLAUDE.md` (project)
+- Project rules: `~\.claude\CLAUDE.md` (global) and `~\IdeaProjects\agent test\exo-vault\CLAUDE.md` (project)
 - Composer 2.5 engineering review (2026-05-23): drove the v2 revisions tabulated above

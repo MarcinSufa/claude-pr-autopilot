@@ -3,7 +3,7 @@
 **Data:** 2026-05-28
 **Reviewer iteracja:** v2 (po manual `/review-spec` equivalent — zob. §A audit log)
 **Branch:** `feat/v0.6-review-spec-improvements` (uwaga: nazwa branch'a mówi v0.6, ale shipping target to **v0.5.1** patch — zob. §2)
-**Worktree:** `c:\Users\sufam\IdeaProjects\claude-pr-autopilot\.claude\worktrees\feat-v0.6-review-improvements` (off `origin/main@1d17cde`)
+**Worktree:** `~\IdeaProjects\claude-pr-autopilot\.claude\worktrees\feat-v0.6-review-improvements` (off `origin/main@1d17cde`)
 **Spec autor:** claude_code (Opus 4.7 1M)
 **Discovered by:** dogfood iteracja Asistel onboarding (memories: `3ff0cec3`, `17c3b946`, `c7e9c5d1`, `43990c97`)
 
@@ -607,7 +607,7 @@ If items 1-7 all green AND v0.5.0 gating subset has passed → v0.5.1 field-vali
 3. **Lint:** `npx markdownlint-cli@0.41.0 ...` — same flags as v0.2 V7.
 4. **Smoke test (pre-TDD):** verify `$CLAUDE_PLUGIN_ROOT` resolves at skill runtime (check via simple `echo "$CLAUDE_PLUGIN_ROOT"` skill or by reading plugin runtime docs).
 5. **Live EVAL (post-merge):** scenarios 48 + 48-NEG-A/B/C + 49 + 50 + 50-NEG + 48b (bonus).
-6. **Manual integration smoke:** in Asistel repo: `/pr-autopilot:review-spec --bootstrap c:\Users\sufam\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md`. Should fire 2 Claude subagents + probe (skip Cloud Agent on Free, message printed) + Composer prompt (fenced block, baked path). Findings printed; no commits; no claim file mutated.
+6. **Manual integration smoke:** in Asistel repo: `/pr-autopilot:review-spec --bootstrap ~\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md`. Should fire 2 Claude subagents + probe (skip Cloud Agent on Free, message printed) + Composer prompt (fenced block, baked path). Findings printed; no commits; no claim file mutated.
 
 ---
 
@@ -625,7 +625,7 @@ Jeśli po merge v0.5.1 popsuje normal-mode `/review-spec`:
 ## 10. Następne kroki po merge
 
 1. **Plugin upgrade in MarcinSufa/asistel:** `/plugin update pr-autopilot@claude-pr-autopilot` → 0.5.1.
-2. **Resume Asistel onboarding:** `/pr-autopilot:review-spec --bootstrap c:\Users\sufam\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md`. **Empirical EVAL 48b dogfood.**
+2. **Resume Asistel onboarding:** `/pr-autopilot:review-spec --bootstrap ~\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md`. **Empirical EVAL 48b dogfood.**
 3. **README.md update in pr-autopilot:** add "Bootstrap mode" example.
 4. **README.md update in Asistel:** add "First-time setup for pr-autopilot" — `/plugin install`, `/pr-autopilot:allow`, optional `CURSOR_API_KEY`.
 5. **v0.6 still reserved:** Cursor-native runtime adapter (Path C).
@@ -644,7 +644,7 @@ Jeśli po merge v0.5.1 popsuje normal-mode `/review-spec`:
   - `c7e9c5d1-...` — Gap C discovery
   - `43990c97-...` — session state (Asistel onboarding pause/resume)
   - `c918d55a-...` — Claude self-skill (jq-only on secret-adjacent files)
-- Asistel onboarding spec (EVAL 48b target): `c:\Users\sufam\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md`
+- Asistel onboarding spec (EVAL 48b target): `~\IdeaProjects\ai phone assistent\.claude\worktrees\feat-pr-autopilot-v0.5-onboard\specs\2026-05-28-pr-autopilot-v0.5-onboarding.md`
 
 ---
 
